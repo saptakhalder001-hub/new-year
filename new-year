@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 ✨</title>
+
+<style>
+:root{
+  --gold:#efc89a;
+  --rose:#e69ab1;
+  --cream:#fff0dc;
+  --muted:#c8a9aa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#100c1b;
+  color:var(--cream);
+  font-family:system-ui,sans-serif;
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
+}
+.ambient{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 25%,#41243d 0%,transparent 55%),
+    radial-gradient(circle at 10% 80%,#422536,transparent 40%),
+    linear-gradient(145deg,#100c1b,#1b1022,#100c1b);
+}
+.bokeh{
+  position:absolute;
+  border-radius:50%;
+  background:#f5b77b;
+  filter:blur(4px);
+  opacity:.12;
+  animation:float 8s ease-in-out infinite alternate;
+}
+@keyframes float{
+  to{transform:translateY(-35px) scale(1.2);opacity:.25}
+}
+.lights{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:48px;
+  display:flex;
+  justify-content:space-around;
+  z-index:4;
+  pointer-events:none;
+}
+.bulb{
+  width:8px;
+  height:12px;
+  border-radius:50%;
+  background:#ffdba2;
+  box-shadow:0 0 12px #ffd18a;
+  animation:twinkle 2s infinite alternate;
+}
+.bulb:nth-child(3n){animation-delay:1s;background:#ff9bb9}
+.bulb:nth-child(2n){animation-delay:.5s}
+@keyframes twinkle{
+  to{opacity:.35;box-shadow:0 0 4px #ffd18a}
+}
+main{
+  position:relative;
+  z-index:2;
+  width:min(100%,850px);
+  margin:auto;
+  padding:80px 20px;
+  text-align:center;
+}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:.3em;
+  font-size:11px;
+  text-transform:uppercase;
+}
+h1,h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+}
+h1{
+  font-size:clamp(48px,11vw,100px);
+  line-height:1.02;
+  margin:18px 0;
+  background:linear-gradient(100deg,#b77858,#ffe3b1,#fff5dd,#c88470,#ffe3b1);
+  background-size:300%;
+  color:transparent;
+  background-clip:text;
+  animation:shimmer 5s linear infinite;
+}
+@keyframes shimmer{
+  to{background-position:300%}
+}
+.love{
+  display:inline-block;
+  margin:18px auto;
+  padding:12px 32px;
+  border:1px solid #f2a7b9;
+  border-radius:50px;
+  color:#ffd1dd;
+  background:#6e2a4938;
+  box-shadow:0 0 24px #ff62965c;
+  font:italic clamp(22px,5vw,34px) Georgia;
+  animation:heartbeat 2s infinite;
+}
+@keyframes heartbeat{
+  50%{transform:scale(1.05);box-shadow:0 0 45px #ff6296}
+}
+.bouquet{
+  width:min(100%,460px);
+  margin:15px auto;
+  cursor:pointer;
+  animation:sway 5s ease-in-out infinite alternate;
+  transform-origin:50% 90%;
+}
+.bouquet svg{display:block;width:100%}
+@keyframes sway{
+  to{transform:rotate(2deg)}
+}
+.hint{
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.15em;
+}
+.card{
+  margin:65px auto;
+  padding:clamp(25px,6vw,60px);
+  border:1px solid #e7a9b447;
+  border-radius:28px;
+  background:linear-gradient(140deg,#ffffff12,#e6a1b207);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 80px #0005;
+}
+.card h2{
+  font-size:clamp(30px,7vw,48px);
+  color:var(--gold);
+}
+.card p{
+  line-height:1.9;
+  color:#ead2d2;
+  font-size:clamp(15px,3vw,19px);
+}
+.primary{
+  padding:15px 28px;
+  border:1px solid #f2c79a;
+  border-radius:50px;
+  color:#fff1dc;
+  background:linear-gradient(135deg,#733650,#a85c72);
+  box-shadow:0 0 25px #e47e9a42;
+  transition:.3s;
+}
+.primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 40px #e47e9a88;
+}
+.music{
+  position:fixed;
+  bottom:18px;
+  right:15px;
+  z-index:12;
+  border:1px solid #e9bca7;
+  border-radius:40px;
+  background:#29172ed9;
+  color:#ffe0c5;
+  padding:10px 17px;
+  font-size:12px;
+}
+.rising{
+  position:fixed;
+  bottom:-30px;
+  color:#f5a5b8;
+  opacity:.4;
+  pointer-events:none;
+  animation:rise 10s linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-115vh);opacity:0}
+}
+dialog{
+  width:min(90%,460px);
+  max-height:90vh;
+  overflow:auto;
+  border:1px solid #e9adba;
+  border-radius:25px;
+  background:#26182c;
+  color:var(--cream);
+  padding:30px;
+  text-align:center;
+}
+dialog::backdrop{
+  background:#080612cc;
+  backdrop-filter:blur(8px);
+}
+.close{
+  float:right;
+  border:0;
+  background:none;
+  color:white;
+  font-size:25px;
+}
+.envelope{
+  font-size:75px;
+  filter:drop-shadow(0 0 25px #e993a8);
+}
+.polaroid{
+  background:#fff0e2;
+  color:#5a3545;
+  padding:12px 12px 25px;
+  margin:25px auto;
+  width:min(100%,240px);
+  transform:rotate(-3deg);
+  box-shadow:0 15px 30px #0006;
+}
+.memory-art{
+  height:180px;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#e99ba8,#542a53);
+  font-size:70px;
+}
+[hidden]{display:none!important}
+footer{
+  margin:65px 0;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.15em;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+<div class="lights" id="lights"></div>
+<canvas id="effects"></canvas>
+
+<main>
+  <p class="eyebrow">A little magic for a new beginning</p>
+
+  <h1>Happy New Year<br>2027</h1>
+
+  <div class="love">I Love You ♡</div>
+
+  <div class="bouquet" id="bouquet" tabindex="0"
+       role="button" aria-label="Bloom the bouquet">
+    <svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="red">
+          <stop stop-color="#f5a2ae"/>
+          <stop offset=".45" stop-color="#b92f55"/>
+          <stop offset="1" stop-color="#591b39"/>
+        </radialGradient>
+        <radialGradient id="cream">
+          <stop stop-color="#fff4d8"/>
+          <stop offset=".6" stop-color="#e9bca6"/>
+          <stop offset="1" stop-color="#a65d70"/>
+        </radialGradient>
+        <linearGradient id="paper">
+          <stop stop-color="#6b314a"/>
+          <stop offset=".5" stop-color="#e7a9b2"/>
+          <stop offset="1" stop-color="#67354d"/>
+        </linearGradient>
+        <g id="rose">
+          <circle r="30" fill="url(#red)"/>
+          <path d="M-22 0Q-28-25 0-25Q28-25 22 0Q28 25 0 25Q-28 25-22 0"
+                fill="none" stroke="#ffb1bd" stroke-width="2"/>
+          <path d="M-16 0Q0-26 16 0Q0 25-16 0Q-8-12 7-8Q15 4 0 10Q-10 6-5-3Q0-9 7-3"
+                fill="none" stroke="#ffd0cf" stroke-width="2.5"/>
+        </g>
+        <g id="leaf">
+          <ellipse rx="13" ry="26" fill="#638579"/>
+          <path d="M0 24V-24" stroke="#b8c7a7" opacity=".6"/>
+        </g>
+      </defs>
+
+      <!-- Eucalyptus and stems -->
+      <g stroke="#688476" stroke-width="4" fill="none">
+        <path d="M200 350L75 105M200 350L325 105
+                 M200 350L125 55M200 350L270 55"/>
+      </g>
+
+      <g opacity=".9">
+        <use href="#leaf" transform="translate(95 110) rotate(-55)"/>
+        <use href="#leaf" transform="translate(125 75) rotate(-35)"/>
+        <use href="#leaf" transform="translate(70 145) rotate(-65)"/>
+        <use href="#leaf" transform="translate(300 100) rotate(50)"/>
+        <use href="#leaf" transform="translate(330 145) rotate(65)"/>
+        <use href="#leaf" transform="translate(275 65) rotate(35)"/>
+      </g>
+
+      <!-- Baby's breath -->
+      <g fill="#fff0dc" opacity=".9">
+        <circle cx="60" cy="115" r="4"/>
+        <circle cx="75" cy="90" r="3"/>
+        <circle cx="100" cy="65" r="4"/>
+        <circle cx="290" cy="65" r="4"/>
+        <circle cx="325" cy="85" r="3"/>
+        <circle cx="345" cy="115" r="4"/>
+        <circle cx="110" cy="125" r="3"/>
+        <circle cx="290" cy="125" r="3"/>
+      </g>
+
+      <!-- Roses -->
+      <use href="#rose" transform="translate(135 145) scale(1.2)"/>
+      <use href="#rose" transform="translate(265 145) scale(1.2)"/>
+      <use href="#rose" transform="translate(200 95) scale(1.35)"/>
+      <use href="#rose" transform="translate(200 180) scale(1.25)"/>
+      <use href="#rose" transform="translate(100 190) scale(.9)"/>
+      <use href="#rose" transform="translate(300 190) scale(.9)"/>
+
+      <!-- Cream roses -->
+      <g fill="url(#cream)" stroke="#f9d8bd" stroke-width="2">
+        <circle cx="155" cy="100" r="24"/>
+        <circle cx="245" cy="100" r="24"/>
+        <circle cx="150" cy="205" r="25"/>
+        <circle cx="250" cy="205" r="25"/>
+      </g>
+      <g fill="none" stroke="#a65d70" stroke-width="2">
+        <path d="M140 100q15-25 30 0q-15 25-30 0"/>
+        <path d="M230 100q15-25 30 0q-15 25-30 0"/>
+        <path d="M135 205q15-25 30 0q-15 25-30 0"/>
+        <path d="M235 205q15-25 30 0q-15 25-30 0"/>
+      </g>
+
+      <!-- Silk wrapping -->
+      <path d="M65 210L200 405L335 210L200 255Z"
+            fill="url(#paper)" stroke="#ffd2c0" stroke-width="2"/>
+      <path d="M65 210L200 405L200 255Z"
+            fill="#5d2a48" opacity=".6"/>
+      <path d="M335 210L200 405L200 255Z"
+            fill="#f1bdc4" opacity=".5"/>
+
+      <!-- Silk ribbon -->
+      <g fill="#d7839c" stroke="#ffe0d5" stroke-width="2">
+        <path d="M200 315Q100 245 145 325Q175 345 200 315"/>
+        <path d="M200 315Q300 245 255 325Q225 345 200 315"/>
+        <path d="M195 315L165 380L200 360L210 320"/>
+        <path d="M205 315L235 380L200 360L190 320"/>
+        <circle cx="200" cy="315" r="9"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="hint">TAP THE FLOWERS FOR A LITTLE MAGIC ✨</p>
+
+  <section class="card">
+    <p class="eyebrow">A letter from my heart</p>
+    <h2>To My Favorite Person</h2>
+    <p id="letter"></p>
+    <p style="color:#efc89a">With all my love, always. ♡</p>
+  </section>
+
+  <button class="primary" id="open">Open Your Surprise ✉</button>
+
+  <footer>Here's to new beginnings, beautiful memories & 2027.</footer>
+</main>
+
+<button class="music" id="music" aria-pressed="false">
+  ♫ Music: Off
+</button>
+
+<dialog id="surprise">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="envelope">💌</div>
+  <h2>A Little Something for You</h2>
+
+  <div class="polaroid">
+    <div class="memory-art">🌹</div>
+    <p>Our beautiful memories ♡</p>
+  </div>
+
+  <p>May your wishes shine as brightly as the stars tonight.</p>
+  <button class="primary" id="wish">Make a Wish ✨</button>
+</dialog>
+
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Fairy lights
+for(let i=0;i<25;i++){
+  const bulb=document.createElement('i');
+  bulb.className='bulb';
+  document.querySelector('#lights').append(bulb);
+}
+
+// Background bokeh
+for(let i=0;i<24;i++){
+  const b=document.createElement('div');
+  b.className='bokeh';
+  const size=10+Math.random()*55;
+  b.style.cssText=`width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    animation-delay:${Math.random()*5}s`;
+  document.querySelector('#ambient').append(b);
+}
+
+// Floating hearts
+if(!reduced){
+  setInterval(()=>{
+    const h=document.createElement('span');
+    h.className='rising';
+    h.textContent=Math.random()>.5?'♡':'✧';
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=12+Math.random()*20+'px';
+    document.body.append(h);
+    setTimeout(()=>h.remove(),10000);
+  },1800);
+}
+
+// Message reveal
+const message="To my favorite person, every year feels brighter because you're in it. Thank you for being my calm, my joy, and my home. May 2027 bring you laughter, beautiful surprises, and everything your heart wishes for. Happy New Year, and I love you endlessly.";
+
+const letter=document.querySelector('#letter');
+let revealed=false;
+
+function revealLetter(){
+  if(revealed)return;
+  revealed=true;
+  if(reduced){
+    letter.textContent=message;
+    return;
+  }
+  let i=0;
+  const timer=setInterval(()=>{
+    letter.textContent=message.slice(0,++i);
+    if(i>=message.length)clearInterval(timer);
+  },35);
+}
+
+const observer=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    revealLetter();
+    observer.disconnect();
+  }
+},{threshold:.3});
+observer.observe(letter);
+
+// Canvas fireworks and petals
+const canvas=document.querySelector('#effects');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let W,H,dpr;
+
+function resize(){
+  W=innerWidth;
+  H=innerHeight;
+  dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=W*dpr;
+  canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+resize();
+addEventListener('resize',resize);
+
+function burst(x,y,count=65,petals=false){
+  if(reduced)return;
+  const colors=petals
+    ? ['#ff9db5','#e94d79','#ffe0df']
+    : ['#ffe0a0','#e7a7b8','#fff1d1'];
+
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2;
+    const speed=1+Math.random()*5;
+    particles.push({
+      x,y,
+      vx:Math.cos(a)*speed,
+      vy:Math.sin(a)*speed,
+      life:1,
+      size:2+Math.random()*3,
+      color:colors[i%colors.length],
+      petal:petals
+    });
+  }
+}
+
+function fireworks(){
+  if(reduced)return;
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      burst(W*(.15+Math.random()*.7),
+            H*(.1+Math.random()*.45));
+    },i*350);
+  }
+}
+
+function frame(){
+  ctx.clearRect(0,0,W,H);
+
+  particles=particles.filter(p=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=p.petal?.035:.025;
+    p.vx*=.99;
+    p.life-=.012;
+
+    if(p.life<=0)return false;
+
+    ctx.globalAlpha=p.life;
+    ctx.fillStyle=p.color;
+    ctx.shadowColor=p.color;
+    ctx.shadowBlur=12;
+
+    ctx.beginPath();
+    if(p.petal){
+      ctx.ellipse(p.x,p.y,p.size,p.size*1.8,Math.atan2(p.vy,p.vx),0,Math.PI*2);
+    }else{
+      ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
+    }
+    ctx.fill();
+    return true;
+  });
+
+  ctx.globalAlpha=1;
+  ctx.shadowBlur=0;
+  requestAnimationFrame(frame);
+}
+frame();
+
+setTimeout(fireworks,800);
+
+document.addEventListener('click',e=>{
+  burst(e.clientX,e.clientY,35);
+});
+
+// Bouquet interaction
+const bouquet=document.querySelector('#bouquet');
+
+function bloom(){
+  const r=bouquet.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height*.35,100,true);
+
+  if(!reduced){
+    bouquet.animate([
+      {transform:'scale(1)'},
+      {transform:'scale(1.08)'},
+      {transform:'scale(1)'}
+    ],{duration:650});
+  }
+}
+
+bouquet.addEventListener('click',bloom);
+bouquet.addEventListener('mouseenter',bloom);
+bouquet.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    bloom();
+  }
+});
+
+// Surprise modal
+const dialog=document.querySelector('#surprise');
+
+document.querySelector('#open').onclick=()=>{
+  dialog.showModal();
+  fireworks();
+};
+document.querySelector('#close').onclick=()=>dialog.close();
+document.querySelector('#wish').onclick=()=>{
+  dialog.close();
+  fireworks();
+};
+dialog.addEventListener('click',e=>{
+  if(e.target===dialog)dialog.close();
+});
+
+// Optional Web Audio music box
+let audio,playing=false,timer;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,880,783.99,659.25,523.25,587.33,493.88,523.25];
+let noteIndex=0;
+
+function playNote(){
+  if(!playing)return;
+  const now=audio.currentTime;
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
+  osc.type='sine';
+  osc.frequency.value=notes[noteIndex++%notes.length];
+
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(.12,now+.02);
+  gain.gain.exponentialRampToValueAtTime(.001,now+.65);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start(now);
+  osc.stop(now+.7);
+
+  timer=setTimeout(playNote,400);
+}
+
+document.querySelector('#music').onclick=async()=>{
+  const button=document.querySelector('#music');
+
+  if(playing){
+    playing=false;
+    clearTimeout(timer);
+    button.textContent='♫ Music: Off';
+    button.setAttribute('aria-pressed','false');
+  }else{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio){
+      button.textContent='Audio unavailable';
+      return;
+    }
+    audio=audio||new Audio();
+    await audio.resume();
+    playing=true;
+    playNote();
+    button.textContent='Ⅱ Music: On';
+    button.setAttribute('aria-pressed','true');
+  }
+};
+</script>
+</body>
+</html>
